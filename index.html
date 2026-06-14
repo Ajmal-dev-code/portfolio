@@ -1,0 +1,768 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GEMA Club - Student Showcase & Portfolio Portal</title>
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Great+Vibes&family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <!-- FontAwesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <!-- Core Stylesheet -->
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="light-mode">
+
+  <!-- Core App Container -->
+  <div class="app-container">
+    
+    <!-- Top Header -->
+    <header class="app-header">
+      <div class="header-container">
+        <a href="#" class="logo-area">
+          <div class="logo-icon">G</div>
+          <span class="logo-text">GEMA <span class="accent-text">Showcase</span></span>
+        </a>
+        
+        <nav class="nav-menu" id="navMenu">
+          <a href="#hero" class="nav-link active">Home</a>
+          <a href="#about" class="nav-link">About</a>
+          <a href="#academics" class="nav-link">Academics</a>
+          <a href="#clubs" class="nav-link">Clubs</a>
+          <a href="#timeline" class="nav-link">Timeline</a>
+          <a href="#projects" class="nav-link">Projects</a>
+          <a href="#gallery" class="nav-link">Gallery</a>
+          <a href="#blog" class="nav-link">Blog</a>
+          <a href="#contact" class="nav-link">Contact</a>
+        </nav>
+
+        <div class="header-actions">
+          <!-- Theme Toggle -->
+          <button id="themeToggleBtn" class="icon-btn" title="Toggle Theme" aria-label="Toggle Theme">
+            <i class="fa-solid fa-moon"></i>
+          </button>
+          
+          <!-- Admin Panel Trigger -->
+          <button id="adminToggleBtn" class="primary-btn pulse-glow" title="Manage Student Data">
+            <i class="fa-solid fa-sliders"></i>
+            <span>Portal Manager</span>
+          </button>
+
+          <!-- Mobile Hamburger -->
+          <button class="hamburger-menu" id="hamburgerBtn" aria-label="Open Navigation">
+            <span></span>
+            <span></span>
+            <span></span>
+          </button>
+        </div>
+      </div>
+      <!-- Scroll Indicator -->
+      <div class="scroll-progress" id="scrollProgress"></div>
+    </header>
+
+    <!-- MAIN PORTFOLIO VIEWER -->
+    <main class="portfolio-viewer">
+
+      <!-- 1. Hero / Homepage Section -->
+      <section id="hero" class="hero-section section-padding">
+        <div class="hero-bg-glows">
+          <div class="glow glow-1"></div>
+          <div class="glow glow-2"></div>
+        </div>
+        <div class="container hero-grid">
+          <div class="hero-content fade-in-up">
+            <div class="badge-container">
+              <span class="gema-badge"><i class="fa-solid fa-star"></i> Featured Portfolio</span>
+            </div>
+            <h1 class="student-name-main" id="hero-name">Loading Name...</h1>
+            <p class="student-grade-school" id="hero-subtitle">Loading Subtitle...</p>
+            <p class="student-intro" id="hero-intro">Loading Intro...</p>
+            
+            <div class="hero-ctas">
+              <a href="#projects" class="primary-btn">
+                <span>View Projects</span>
+                <i class="fa-solid fa-arrow-right"></i>
+              </a>
+              <a href="#contact" class="secondary-btn">Get In Touch</a>
+            </div>
+          </div>
+          
+          <div class="hero-image-wrapper fade-in-up delay-2">
+            <div class="image-border-glow">
+              <img id="hero-photo" src="" alt="Student Photograph" class="student-photo-img">
+            </div>
+            <!-- Dynamic Floating Badges -->
+            <div class="floating-badge badge-top-right">
+              <i class="fa-solid fa-calculator text-indigo"></i>
+              <span>Math Olympiad Gold</span>
+            </div>
+            <div class="floating-badge badge-bottom-left">
+              <i class="fa-solid fa-code text-teal"></i>
+              <span>5+ Projects</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Quick Stats Section -->
+        <div class="stats-outer-container fade-in-up delay-3">
+          <div class="container stats-grid" id="stats-container">
+            <div class="stat-card">
+              <div class="stat-icon-box bg-indigo-soft"><i class="fa-solid fa-chart-line text-indigo"></i></div>
+              <div class="stat-info">
+                <h3 class="stat-num" id="stat-percentage" data-target="0">0%</h3>
+                <p class="stat-label">Academic Score</p>
+              </div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-icon-box bg-teal-soft"><i class="fa-solid fa-puzzle-piece text-teal"></i></div>
+              <div class="stat-info">
+                <h3 class="stat-num" id="stat-clubs" data-target="0">0</h3>
+                <p class="stat-label">GEMMA Clubs</p>
+              </div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-icon-box bg-orange-soft"><i class="fa-solid fa-laptop-code text-orange"></i></div>
+              <div class="stat-info">
+                <h3 class="stat-num" id="stat-projects" data-target="0">0</h3>
+                <p class="stat-label">Featured Projects</p>
+              </div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-icon-box bg-pink-soft"><i class="fa-solid fa-award text-pink"></i></div>
+              <div class="stat-info">
+                <h3 class="stat-num" id="stat-awards" data-target="0">0</h3>
+                <p class="stat-label">Awards & Medals</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2. About Me Section -->
+      <section id="about" class="about-section section-padding bg-section-alt">
+        <div class="container">
+          <div class="section-header text-center">
+            <span class="sub-heading">Student Profile</span>
+            <h2>About The Student</h2>
+            <div class="heading-underline"></div>
+          </div>
+
+          <div class="about-grid">
+            <div class="about-details-card fade-in-up">
+              <h3>Personal Profile</h3>
+              <div class="details-list" id="profile-details-list">
+                <!-- Loaded via JS -->
+              </div>
+              
+              <div class="interests-container">
+                <h4>Interests & Hobbies</h4>
+                <div class="badges-flex" id="interests-badges">
+                  <!-- Loaded via JS -->
+                </div>
+              </div>
+            </div>
+
+            <!-- 8. Skills Sub-Section -->
+            <div class="skills-card fade-in-up delay-2">
+              <h3>Academic & Technical Skills</h3>
+              
+              <div class="skills-category">
+                <h4>Academic Skills</h4>
+                <div class="skills-gauge-flex" id="academic-skills">
+                  <!-- Loaded via JS -->
+                </div>
+              </div>
+
+              <div class="skills-category">
+                <h4>Technical Skills</h4>
+                <div class="skills-linear-list" id="technical-skills">
+                  <!-- Loaded via JS -->
+                </div>
+              </div>
+
+              <div class="skills-category">
+                <h4>Soft Skills</h4>
+                <div class="skills-soft-flex" id="soft-skills">
+                  <!-- Loaded via JS -->
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. Academic Performance Section -->
+      <section id="academics" class="academics-section section-padding">
+        <div class="container">
+          <div class="section-header text-center">
+            <span class="sub-heading">Grades & Scorecard</span>
+            <h2>Academic Performance</h2>
+            <div class="heading-underline"></div>
+          </div>
+
+          <div class="academics-grid">
+            <div class="scorecard-wrapper fade-in-up">
+              <div class="scorecard-header">
+                <h3>Current Term Report</h3>
+                <span class="term-badge">Grade 8</span>
+              </div>
+              <div class="scorecard-table-container">
+                <table class="scorecard-table">
+                  <thead>
+                    <tr>
+                      <th>Subject</th>
+                      <th>Grade Achieved</th>
+                      <th>Status</th>
+                    </tr>
+                  </thead>
+                  <tbody id="academics-table-body">
+                    <!-- Loaded via JS -->
+                  </tbody>
+                </table>
+              </div>
+            </div>
+
+            <div class="gauge-display-card fade-in-up delay-2">
+              <h3>Overall Academic Standings</h3>
+              <div class="percentage-gauge-box">
+                <svg class="progress-ring" width="200" height="200">
+                  <circle class="progress-ring-bg" stroke="var(--border-color)" stroke-width="12" fill="transparent" r="85" cx="100" cy="100"/>
+                  <circle id="academicProgressRing" class="progress-ring-bar" stroke="var(--accent-indigo)" stroke-width="12" fill="transparent" r="85" cx="100" cy="100" stroke-linecap="round"/>
+                </svg>
+                <div class="gauge-value">
+                  <span id="gauge-percentage-num">0%</span>
+                  <p>Aggregate Grade</p>
+                </div>
+              </div>
+              <div class="academic-note">
+                <i class="fa-solid fa-circle-info text-indigo"></i>
+                <p>This average reflects examinations, laboratory research, and club projects validated by the Sunrise Academic Committee.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4. GEMMA Club Participation -->
+      <section id="clubs" class="clubs-section section-padding bg-section-alt">
+        <div class="container">
+          <div class="section-header text-center">
+            <span class="sub-heading">Extracurricular Engagement</span>
+            <h2>GEMMA Clubs Participation</h2>
+            <div class="heading-underline"></div>
+          </div>
+
+          <div class="clubs-tab-container fade-in-up">
+            <!-- Tabs Menu -->
+            <div class="clubs-tabs" id="clubs-tabs-menu">
+              <!-- Loaded via JS -->
+            </div>
+            
+            <!-- Tabs Content Display -->
+            <div class="clubs-tab-content-wrapper">
+              <div id="club-content-pane" class="club-content-pane">
+                <!-- Loaded via JS -->
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 5. Competition Achievements -->
+      <section id="timeline" class="timeline-section section-padding">
+        <div class="container">
+          <div class="section-header text-center">
+            <span class="sub-heading">Milestones & Honors</span>
+            <h2>Competition Achievements</h2>
+            <div class="heading-underline"></div>
+          </div>
+
+          <div class="vertical-timeline" id="achievements-timeline">
+            <!-- Loaded via JS -->
+          </div>
+        </div>
+      </section>
+
+      <!-- 6. Project Showcase -->
+      <section id="projects" class="projects-section section-padding bg-section-alt">
+        <div class="container">
+          <div class="section-header text-center">
+            <span class="sub-heading">Portfolio Work</span>
+            <h2>Project Showcase</h2>
+            <div class="heading-underline"></div>
+          </div>
+
+          <!-- Project Filter Tabs -->
+          <div class="project-filters fade-in-up" id="project-filters-container">
+            <button class="filter-btn active" data-filter="all">All Projects</button>
+            <button class="filter-btn" data-filter="science">Science</button>
+            <button class="filter-btn" data-filter="games">Games</button>
+            <button class="filter-btn" data-filter="web">Websites</button>
+          </div>
+
+          <!-- Projects Grid -->
+          <div class="projects-grid" id="projects-grid-container">
+            <!-- Loaded via JS -->
+          </div>
+        </div>
+      </section>
+
+      <!-- 7. Certificates Gallery -->
+      <section id="gallery" class="gallery-section section-padding">
+        <div class="container">
+          <div class="section-header text-center">
+            <span class="sub-heading">Verified Credentials</span>
+            <h2>Certificates & Medals</h2>
+            <div class="heading-underline"></div>
+          </div>
+
+          <!-- Certificate Grid -->
+          <div class="gallery-grid" id="gallery-grid-container">
+            <!-- Loaded via JS -->
+          </div>
+        </div>
+      </section>
+
+      <!-- 9. Student Blog Section -->
+      <section id="blog" class="blog-section section-padding bg-section-alt">
+        <div class="container">
+          <div class="section-header text-center">
+            <span class="sub-heading">Student Insights</span>
+            <h2>Student Blog</h2>
+            <div class="heading-underline"></div>
+          </div>
+
+          <div class="blog-grid" id="blog-grid-container">
+            <!-- Loaded via JS -->
+          </div>
+        </div>
+      </section>
+
+      <!-- 10. Testimonials -->
+      <section id="testimonials" class="testimonials-section section-padding">
+        <div class="container">
+          <div class="section-header text-center">
+            <span class="sub-heading">Endorsements</span>
+            <h2>Feedback & Testimonials</h2>
+            <div class="heading-underline"></div>
+          </div>
+
+          <!-- Testimonial Slider -->
+          <div class="testimonials-slider-container fade-in-up">
+            <div class="testimonials-slider" id="testimonials-slider">
+              <!-- Loaded via JS -->
+            </div>
+            
+            <div class="slider-controls">
+              <button class="slider-btn prev-btn" id="testimonialPrev"><i class="fa-solid fa-chevron-left"></i></button>
+              <div class="slider-dots" id="testimonialDots"></div>
+              <button class="slider-btn next-btn" id="testimonialNext"><i class="fa-solid fa-chevron-right"></i></button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 11. Contact Section -->
+      <section id="contact" class="contact-section section-padding bg-section-alt">
+        <div class="container">
+          <div class="section-header text-center">
+            <span class="sub-heading">Get in Touch</span>
+            <h2>Contact Details & Form</h2>
+            <div class="heading-underline"></div>
+          </div>
+
+          <div class="contact-grid">
+            <div class="contact-info-card fade-in-up">
+              <h3>Connect Information</h3>
+              <p class="contact-desc">Feel free to reach out to inquire about academic performance, school projects, or GEMA Club events.</p>
+              
+              <div class="info-items">
+                <div class="info-item">
+                  <div class="info-icon"><i class="fa-solid fa-envelope"></i></div>
+                  <div class="info-text">
+                    <span class="label">Email Address</span>
+                    <a href="mailto:aarav.sharma@example.com" class="val" id="contact-email">aarav.sharma@example.com</a>
+                  </div>
+                </div>
+                <div class="info-item">
+                  <div class="info-icon"><i class="fa-solid fa-location-dot"></i></div>
+                  <div class="info-text">
+                    <span class="label">City & Country</span>
+                    <span class="val" id="contact-location">New Delhi, India</span>
+                  </div>
+                </div>
+                <div class="info-item">
+                  <div class="info-icon"><i class="fa-solid fa-building-columns"></i></div>
+                  <div class="info-text">
+                    <span class="label">Current Institution</span>
+                    <span class="val" id="contact-school">Sunrise International School</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="social-links-area">
+                <h4>Student Socials</h4>
+                <div class="social-icons-row">
+                  <a href="#" class="social-icon" title="GitHub"><i class="fa-brands fa-github"></i></a>
+                  <a href="#" class="social-icon" title="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+                  <a href="#" class="social-icon" title="Scratch Profile"><i class="fa-solid fa-cat"></i></a>
+                  <a href="#" class="social-icon" title="Twitter"><i class="fa-brands fa-twitter"></i></a>
+                </div>
+              </div>
+
+              <!-- Download Resume CTA inside info card -->
+              <div class="download-resume-box">
+                <a id="resume-download-link" href="assets/resume.html" target="_blank" class="primary-btn w-full justify-center">
+                  <i class="fa-solid fa-file-pdf"></i>
+                  <span>Download Student Resume</span>
+                </a>
+              </div>
+            </div>
+
+            <!-- Form -->
+            <div class="contact-form-card fade-in-up delay-2">
+              <h3>Send a Message</h3>
+              <form id="contactForm" class="contact-form" novalidate>
+                <div class="form-group">
+                  <label for="form-name">Full Name <span class="required">*</span></label>
+                  <div class="input-wrapper">
+                    <i class="fa-solid fa-user input-icon"></i>
+                    <input type="text" id="form-name" placeholder="John Doe" required>
+                  </div>
+                  <span class="error-msg" id="name-error">Please enter your name</span>
+                </div>
+
+                <div class="form-group">
+                  <label for="form-email">Email Address <span class="required">*</span></label>
+                  <div class="input-wrapper">
+                    <i class="fa-solid fa-envelope input-icon"></i>
+                    <input type="email" id="form-email" placeholder="john@example.com" required>
+                  </div>
+                  <span class="error-msg" id="email-error">Please enter a valid email address</span>
+                </div>
+
+                <div class="form-group">
+                  <label for="form-subject">Subject <span class="required">*</span></label>
+                  <div class="input-wrapper">
+                    <i class="fa-solid fa-circle-question input-icon"></i>
+                    <input type="text" id="form-subject" placeholder="Project Inquiry / Feedback" required>
+                  </div>
+                  <span class="error-msg" id="subject-error">Please enter a subject</span>
+                </div>
+
+                <div class="form-group">
+                  <label for="form-message">Message <span class="required">*</span></label>
+                  <div class="input-wrapper align-start">
+                    <i class="fa-solid fa-comment input-icon mt-1"></i>
+                    <textarea id="form-message" rows="5" placeholder="Write your message here..." required></textarea>
+                  </div>
+                  <span class="error-msg" id="message-error">Please write your message</span>
+                </div>
+
+                <button type="submit" class="submit-btn primary-btn">
+                  <span>Send Message</span>
+                  <i class="fa-solid fa-paper-plane"></i>
+                </button>
+              </form>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="app-footer-bar">
+      <div class="container footer-content">
+        <p>&copy; 2026 GEMA Educational Company. All rights reserved.</p>
+        <p class="school-tag" id="footer-school-tag">Sunrise International School</p>
+      </div>
+    </footer>
+  </div>
+
+  <!-- PORTAL MANAGER (ADMIN SIDE PANEL DRAWER) -->
+  <aside class="admin-drawer" id="adminDrawer">
+    <div class="drawer-header">
+      <div class="drawer-title-area">
+        <i class="fa-solid fa-sliders text-indigo"></i>
+        <div>
+          <h2>Portal Manager</h2>
+          <p>GEMA Student Data Storage</p>
+        </div>
+      </div>
+      <button class="close-drawer-btn" id="closeDrawerBtn" aria-label="Close Admin Panel">&times;</button>
+    </div>
+
+    <!-- Storage Info Banner -->
+    <div class="storage-info-banner">
+      <div class="icon"><i class="fa-solid fa-database"></i></div>
+      <div class="info">
+        <span class="title">Active Database: <strong id="db-status">Local Browser</strong></span>
+        <span class="desc">Edits immediately re-render the portfolio below in real-time.</span>
+      </div>
+    </div>
+
+    <!-- Data Actions Row -->
+    <div class="data-actions-container">
+      <button id="exportDataBtn" class="action-btn text-indigo" title="Export Student Profile JSON">
+        <i class="fa-solid fa-download"></i> Export JSON
+      </button>
+      
+      <label for="importFile" class="action-btn text-teal cursor-pointer" title="Import Student Profile JSON">
+        <i class="fa-solid fa-upload"></i> Import JSON
+        <input type="file" id="importFile" accept=".json" style="display: none;">
+      </label>
+      
+      <button id="resetDemoBtn" class="action-btn text-orange" title="Reset to Aarav Sharma's details">
+        <i class="fa-solid fa-rotate-left"></i> Reset Demo
+      </button>
+    </div>
+
+    <!-- Drawer Section Selector -->
+    <div class="drawer-tabs-menu" id="drawerTabsMenu">
+      <button class="drawer-tab-btn active" data-panel="panel-profile">Profile</button>
+      <button class="drawer-tab-btn" data-panel="panel-academics">Academics</button>
+      <button class="drawer-tab-btn" data-panel="panel-clubs">Clubs</button>
+      <button class="drawer-tab-btn" data-panel="panel-projects">Projects</button>
+      <button class="drawer-tab-btn" data-panel="panel-achievements">Timeline</button>
+      <button class="drawer-tab-btn" data-panel="panel-blogs">Blogs & Feedback</button>
+    </div>
+
+    <!-- Drawer Forms Panels -->
+    <div class="drawer-forms-container">
+      <!-- PANEL 1: PROFILE INFO -->
+      <div class="drawer-panel active" id="panel-profile">
+        <form id="adminProfileForm">
+          <div class="form-grid-2">
+            <div class="form-group-admin">
+              <label>Full Name</label>
+              <input type="text" name="fullName" required>
+            </div>
+            <div class="form-group-admin">
+              <label>Grade / Class</label>
+              <input type="text" name="grade" required>
+            </div>
+          </div>
+
+          <div class="form-group-admin">
+            <label>School Name</label>
+            <input type="text" name="school" required>
+          </div>
+
+          <div class="form-grid-2">
+            <div class="form-group-admin">
+              <label>City & Country</label>
+              <input type="text" name="cityCountry" required>
+            </div>
+            <div class="form-group-admin">
+              <label>Date of Birth</label>
+              <input type="date" name="dob" required>
+            </div>
+          </div>
+
+          <div class="form-group-admin">
+            <label>Career Aspirations / Goal</label>
+            <input type="text" name="careerGoal" required>
+          </div>
+
+          <div class="form-group-admin">
+            <label>Short Introduction</label>
+            <textarea name="introduction" rows="3" required></textarea>
+          </div>
+
+          <div class="form-group-admin">
+            <label>About Me Section</label>
+            <textarea name="aboutMe" rows="4" required></textarea>
+          </div>
+
+          <div class="form-group-admin">
+            <label>Hobbies (Comma Separated)</label>
+            <input type="text" name="hobbies" placeholder="Astronomy, Chess, Coding">
+          </div>
+
+          <div class="form-group-admin">
+            <label>Interests (Comma Separated)</label>
+            <input type="text" name="interests" placeholder="Mathematics, Coding, Robotics">
+          </div>
+          
+          <button type="submit" class="save-panel-btn">Apply Profile Changes</button>
+        </form>
+      </div>
+
+      <!-- PANEL 2: ACADEMICS -->
+      <div class="drawer-panel" id="panel-academics">
+        <div class="panel-header-desc">
+          <h4>Manage Subject Grades</h4>
+          <p>Add, edit, or remove academic records. Overall percentage will update dynamically.</p>
+        </div>
+        <form id="adminAcademicsForm">
+          <div id="admin-subjects-list" class="admin-dynamic-list">
+            <!-- Loaded via JS -->
+          </div>
+          <button type="button" id="addSubjectBtn" class="add-item-btn"><i class="fa-solid fa-plus"></i> Add Subject</button>
+          <button type="submit" class="save-panel-btn">Save Academic Scores</button>
+        </form>
+      </div>
+
+      <!-- PANEL 3: CLUBS -->
+      <div class="drawer-panel" id="panel-clubs">
+        <div class="panel-header-desc">
+          <h4>Manage GEMMA Clubs</h4>
+          <p>Edit participation duration, descriptions, and achievements.</p>
+        </div>
+        <form id="adminClubsForm">
+          <div id="admin-clubs-list" class="admin-dynamic-list">
+            <!-- Loaded via JS -->
+          </div>
+          <button type="submit" class="save-panel-btn">Save Club Details</button>
+        </form>
+      </div>
+
+      <!-- PANEL 4: PROJECTS -->
+      <div class="drawer-panel" id="panel-projects">
+        <div class="panel-header-desc">
+          <h4>Manage Student Projects</h4>
+          <p>Display projects built by the student. Filtered on the main portfolio page.</p>
+        </div>
+        <form id="adminProjectsForm">
+          <div id="admin-projects-list" class="admin-dynamic-list">
+            <!-- Loaded via JS -->
+          </div>
+          <button type="button" id="addProjectBtn" class="add-item-btn"><i class="fa-solid fa-plus"></i> Add New Project</button>
+          <button type="submit" class="save-panel-btn">Save Projects</button>
+        </form>
+      </div>
+
+      <!-- PANEL 5: TIMELINE -->
+      <div class="drawer-panel" id="panel-achievements">
+        <div class="panel-header-desc">
+          <h4>Manage Achievement Timeline</h4>
+          <p>List competitions participated in and achievements earned.</p>
+        </div>
+        <form id="adminAchievementsForm">
+          <div id="admin-achievements-list" class="admin-dynamic-list">
+            <!-- Loaded via JS -->
+          </div>
+          <button type="button" id="addAchievementBtn" class="add-item-btn"><i class="fa-solid fa-plus"></i> Add Achievement</button>
+          <button type="submit" class="save-panel-btn">Save Achievements</button>
+        </form>
+      </div>
+
+      <!-- PANEL 6: BLOGS & FEEDBACK -->
+      <div class="drawer-panel" id="panel-blogs">
+        <div class="panel-header-desc">
+          <h4>Manage Blogs & Testimonials</h4>
+          <p>Edit the 3 blog posts and testimonials feedback.</p>
+        </div>
+        <form id="adminBlogsForm">
+          <div class="collapsible-sub-header">Blog Posts</div>
+          <div id="admin-blogs-list" class="admin-dynamic-list mb-4">
+            <!-- Loaded via JS -->
+          </div>
+
+          <div class="collapsible-sub-header">Testimonials</div>
+          <div id="admin-testimonials-list" class="admin-dynamic-list">
+            <!-- Loaded via JS -->
+          </div>
+          <button type="submit" class="save-panel-btn">Save Blogs & Feedback</button>
+        </form>
+      </div>
+    </div>
+  </aside>
+
+  <!-- LIGHTBOX GALLERY MODAL -->
+  <div class="lightbox-modal" id="lightboxModal" aria-hidden="true" role="dialog">
+    <button class="lightbox-close" id="lightboxCloseBtn" aria-label="Close Lightbox">&times;</button>
+    <button class="lightbox-arrow prev" id="lightboxPrevBtn" aria-label="Previous Certificate"><i class="fa-solid fa-chevron-left"></i></button>
+    
+    <div class="lightbox-content">
+      <img id="lightboxImage" src="" alt="Zoomed Certificate">
+      
+      <!-- Dynamic HTML/CSS Certificate Paper -->
+      <div class="certificate-paper" id="certificatePaper" style="display: none;">
+        <div class="cert-border-outer">
+          <div class="cert-border-inner">
+            <div class="cert-gema-logo">GEMA CLUB</div>
+            <div class="cert-header">Certificate of Achievement</div>
+            <div class="cert-subheader">This is proudly presented to</div>
+            <div class="cert-recipient-name" id="certRecipient">Aarav Sharma</div>
+            <div class="cert-subheader2">Student of <span id="certGrade">Grade 8</span> &bull; <span id="certSchoolName">Sunrise International School</span></div>
+            <div class="cert-details" id="certDetails">
+              For outstanding achievements and demonstrating exemplary academic excellence.
+            </div>
+            <div class="cert-footer">
+              <div class="cert-signature">
+                <div class="sig-name">Evelyn Vance</div>
+                <div class="sig-line"></div>
+                <span>Club Mentor</span>
+              </div>
+              <div class="cert-date-seal">
+                <div class="seal-container">
+                  <i class="fa-solid fa-award"></i>
+                </div>
+                <span id="certDate">Year 2025</span>
+              </div>
+              <div class="cert-signature">
+                <div class="sig-name">GEMA Edu</div>
+                <div class="sig-line"></div>
+                <span>GEMA Director</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="lightbox-caption-box">
+        <span class="lightbox-tag" id="lightboxTag">Certificate</span>
+        <h3 id="lightboxTitle">International Abacus Olympiad Gold</h3>
+        <button class="primary-btn mt-2" onclick="printActiveCertificate()" style="padding: 0.5rem 1.25rem; font-size: 0.85rem; margin-top: 1rem;">
+          <i class="fa-solid fa-print"></i> Print Certificate
+        </button>
+      </div>
+    </div>
+    
+    <button class="lightbox-arrow next" id="lightboxNextBtn" aria-label="Next Certificate"><i class="fa-solid fa-chevron-right"></i></button>
+  </div>
+
+  <!-- BLOG READ DRAWER MODAL -->
+  <div class="blog-drawer" id="blogDrawer" aria-hidden="true" role="dialog">
+    <div class="blog-drawer-overlay" id="blogDrawerOverlay"></div>
+    <div class="blog-drawer-body">
+      <button class="blog-drawer-close" id="blogDrawerCloseBtn" aria-label="Close Blog">&times;</button>
+      <div class="blog-drawer-header">
+        <div class="blog-meta">
+          <span class="blog-date" id="drawer-blog-date">Date</span>
+          <span class="blog-divider">&bull;</span>
+          <span class="blog-readtime" id="drawer-blog-readtime">3 min read</span>
+        </div>
+        <h2 id="drawer-blog-title">Blog Title Here</h2>
+        <div class="blog-author-line">
+          <img src="" alt="Student Profile" class="blog-author-photo" id="drawer-blog-author-photo">
+          <div>
+            <span class="author-name" id="drawer-blog-author-name">Student Name</span>
+            <span class="author-title">GEMMA Club Student</span>
+          </div>
+        </div>
+      </div>
+      <div class="blog-drawer-content" id="drawer-blog-content">
+        <!-- Loaded via JS -->
+      </div>
+    </div>
+  </div>
+
+  <!-- SUCCESS TOAST NOTIFICATION -->
+  <div class="toast-notification" id="toastNotification">
+    <div class="toast-icon"><i class="fa-solid fa-circle-check"></i></div>
+    <div class="toast-body">
+      <h4 id="toastTitle">Message Sent!</h4>
+      <p id="toastMessage">Your message has been submitted successfully.</p>
+    </div>
+  </div>
+
+  <!-- Core JavaScript Modules -->
+  <script src="defaultData.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>

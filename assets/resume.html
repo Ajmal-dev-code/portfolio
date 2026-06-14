@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Aarav Sharma - Student Resume</title>
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <!-- FontAwesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    :root {
+      --font-heading: 'Outfit', sans-serif;
+      --font-body: 'Inter', sans-serif;
+      --primary: #4f46e5;
+      --text-dark: #1e293b;
+      --text-gray: #475569;
+      --border: #e2e8f0;
+      --bg-light: #f8fafc;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: var(--font-body);
+      color: var(--text-dark);
+      background-color: #f1f5f9;
+      padding: 2.5rem 1rem;
+      line-height: 1.5;
+    }
+
+    .resume-container {
+      max-width: 800px;
+      margin: 0 auto;
+      background-color: #ffffff;
+      padding: 3rem;
+      border-radius: 12px;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+      border: 1px solid var(--border);
+      position: relative;
+    }
+
+    /* Print utility bar */
+    .print-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      max-width: 800px;
+      margin: 0 auto 1.5rem auto;
+      padding: 0.8rem 1.5rem;
+      background-color: #ffffff;
+      border-radius: 8px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+      border: 1px solid var(--border);
+    }
+
+    .print-title {
+      font-family: var(--font-heading);
+      font-weight: 700;
+      font-size: 1rem;
+      color: var(--text-dark);
+    }
+
+    .print-btn {
+      background-color: var(--primary);
+      color: #ffffff;
+      border: none;
+      padding: 0.5rem 1.25rem;
+      border-radius: 6px;
+      font-family: var(--font-heading);
+      font-weight: 600;
+      font-size: 0.85rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      transition: background-color 0.2s ease;
+    }
+
+    .print-btn:hover {
+      background-color: #4338ca;
+    }
+
+    /* Resume Content Styles */
+    header {
+      border-bottom: 2px solid var(--primary);
+      padding-bottom: 1.5rem;
+      margin-bottom: 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+    }
+
+    .header-left h1 {
+      font-family: var(--font-heading);
+      font-size: 2.2rem;
+      font-weight: 800;
+      color: var(--text-dark);
+      letter-spacing: -0.03em;
+      margin-bottom: 0.25rem;
+    }
+
+    .header-left p {
+      font-family: var(--font-heading);
+      font-weight: 600;
+      color: var(--primary);
+      font-size: 1.1rem;
+    }
+
+    .header-right {
+      text-align: right;
+      font-size: 0.85rem;
+      color: var(--text-gray);
+      line-height: 1.6;
+    }
+
+    .header-right div {
+      margin-bottom: 0.15rem;
+    }
+
+    .header-right i {
+      width: 16px;
+      color: var(--primary);
+      margin-right: 0.4rem;
+      text-align: center;
+    }
+
+    .resume-grid {
+      display: grid;
+      grid-template-columns: 2fr 1fr;
+      gap: 2.5rem;
+    }
+
+    section {
+      margin-bottom: 2rem;
+    }
+
+    section h2 {
+      font-family: var(--font-heading);
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--text-dark);
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 0.4rem;
+      margin-bottom: 1rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    section h2 i {
+      color: var(--primary);
+      font-size: 1.1rem;
+    }
+
+    .experience-item, .project-item {
+      margin-bottom: 1.5rem;
+    }
+
+    .item-header {
+      display: flex;
+      justify-content: space-between;
+      font-weight: 700;
+      margin-bottom: 0.35rem;
+      font-size: 0.95rem;
+    }
+
+    .item-subtitle {
+      font-style: italic;
+      color: var(--primary);
+      font-size: 0.85rem;
+      margin-bottom: 0.5rem;
+      font-weight: 600;
+    }
+
+    .item-desc {
+      font-size: 0.85rem;
+      color: var(--text-gray);
+      margin-bottom: 0.5rem;
+    }
+
+    ul.bullets {
+      list-style-type: square;
+      padding-left: 1.2rem;
+      font-size: 0.85rem;
+      color: var(--text-gray);
+    }
+
+    ul.bullets li {
+      margin-bottom: 0.25rem;
+    }
+
+    /* Sidebar Styles */
+    .sidebar {
+      background-color: var(--bg-light);
+      padding: 1.5rem;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      height: fit-content;
+    }
+
+    .sidebar-section {
+      margin-bottom: 1.75rem;
+    }
+
+    .sidebar-section:last-child {
+      margin-bottom: 0;
+    }
+
+    .sidebar-section h3 {
+      font-family: var(--font-heading);
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: var(--text-dark);
+      border-bottom: 1.5px solid var(--primary);
+      padding-bottom: 0.35rem;
+      margin-bottom: 0.8rem;
+      text-transform: uppercase;
+    }
+
+    .skills-list, .hobbies-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.4rem;
+    }
+
+    .skill-row {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.8rem;
+      font-weight: 600;
+    }
+
+    .skill-bar {
+      height: 4px;
+      background-color: #cbd5e1;
+      border-radius: 2px;
+      overflow: hidden;
+      margin-top: 0.15rem;
+    }
+
+    .skill-progress {
+      height: 100%;
+      background-color: var(--primary);
+    }
+
+    .badge-flex {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+      margin-top: 0.5rem;
+    }
+
+    .badge {
+      background-color: #ffffff;
+      border: 1px solid var(--border);
+      font-size: 0.75rem;
+      font-weight: 600;
+      padding: 0.2rem 0.5rem;
+      border-radius: 4px;
+    }
+
+    /* Print overrides */
+    @media print {
+      body {
+        background-color: #ffffff;
+        padding: 0;
+      }
+
+      .print-bar {
+        display: none;
+      }
+
+      .resume-container {
+        border: none;
+        box-shadow: none;
+        padding: 0;
+        max-width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Print utility bar -->
+  <div class="print-bar">
+    <span class="print-title">GEMA Student Portfolio - Print Viewer</span>
+    <button class="print-btn" onclick="window.print()">
+      <i class="fa-solid fa-print"></i>
+      <span>Print / Save as PDF</span>
+    </button>
+  </div>
+
+  <div class="resume-container">
+    <header>
+      <div class="header-left">
+        <h1>Aarav Sharma</h1>
+        <p>GEMA Club Member & Honor Student</p>
+      </div>
+      <div class="header-right">
+        <div><i class="fa-solid fa-school"></i> Sunrise International School, Grade 8</div>
+        <div><i class="fa-solid fa-envelope"></i> aarav.sharma@example.com</div>
+        <div><i class="fa-solid fa-location-dot"></i> New Delhi, India</div>
+        <div><i class="fa-solid fa-calendar"></i> DOB: August 12, 2012</div>
+      </div>
+    </header>
+
+    <div class="resume-grid">
+      <!-- Left side (Main content) -->
+      <div class="main-col">
+        <!-- Education -->
+        <section>
+          <h2><i class="fa-solid fa-graduation-cap"></i> Academic Education</h2>
+          <div class="experience-item">
+            <div class="item-header">
+              <span>Middle School Certificate</span>
+              <span>2022 - Present</span>
+            </div>
+            <div class="item-subtitle">Sunrise International School</div>
+            <p class="item-desc">Consistently ranked in top 2% of the class. Participating actively in mathematics and scientific research initiatives.</p>
+            <ul class="bullets">
+              <li>Overall Aggregate Score: <strong>92% (A+ average)</strong></li>
+              <li>Mathematics score: A+, Computer Science score: A+</li>
+            </ul>
+          </div>
+        </section>
+
+        <!-- GEMMA Clubs -->
+        <section>
+          <h2><i class="fa-solid fa-users-gear"></i> GEMMA Club Engagement</h2>
+          <div class="experience-item">
+            <div class="item-header">
+              <span>Coding Club - Student Programmer</span>
+              <span>1 Year</span>
+            </div>
+            <ul class="bullets">
+              <li>Designed and published 5 full interactive block-based games in Scratch.</li>
+              <li>Represented school in junior coding hackathons and logic riddles.</li>
+            </ul>
+          </div>
+          <div class="experience-item">
+            <div class="item-header">
+              <span>Abacus Club - Advanced Calculator</span>
+              <span>2 Years</span>
+            </div>
+            <ul class="bullets">
+              <li>Trained in rapid mental arithmetic visualizations and computations.</li>
+              <li>Qualified as a State-Level Finalist in math speed calculations.</li>
+            </ul>
+          </div>
+        </section>
+
+        <!-- Projects -->
+        <section>
+          <h2><i class="fa-solid fa-laptop-code"></i> Highlighted Projects</h2>
+          <div class="project-item">
+            <div class="item-header">
+              <span>Smart Irrigation System</span>
+              <span>Science Project</span>
+            </div>
+            <p class="item-desc">Built a prototype automated watering system using soil moisture sensors and microcontrollers to optimize water usage in gardening.</p>
+            <ul class="bullets">
+              <li>Awarded the <strong>Sunrise School Innovation Award</strong>.</li>
+            </ul>
+          </div>
+          <div class="project-item">
+            <div class="item-header">
+              <span>Temple Adventure Game</span>
+              <span>Game Development</span>
+            </div>
+            <p class="item-desc">A complex 2D platformer platform designed in Scratch featuring levels, gravity mechanics, physics collision, and high-score saves.</p>
+          </div>
+        </section>
+      </div>
+
+      <!-- Right side (Sidebar) -->
+      <div class="sidebar">
+        <!-- Career Aspirations -->
+        <div class="sidebar-section">
+          <h3>Aspiration</h3>
+          <p style="font-size: 0.85rem; font-weight: 600; color: var(--primary);">Aerospace Engineer</p>
+          <p style="font-size: 0.75rem; color: var(--text-gray); margin-top: 0.25rem;">To design spacecraft, exploration rovers, and advance human planetary exploration.</p>
+        </div>
+
+        <!-- Academic Skills -->
+        <div class="sidebar-section">
+          <h3>Academic Skills</h3>
+          <div class="skills-list">
+            <div>
+              <div class="skill-row"><span>Mental Math</span><span>95%</span></div>
+              <div class="skill-bar"><div class="skill-progress" style="width: 95%;"></div></div>
+            </div>
+            <div>
+              <div class="skill-row"><span>Logical Reasoning</span><span>90%</span></div>
+              <div class="skill-bar"><div class="skill-progress" style="width: 90%;"></div></div>
+            </div>
+            <div>
+              <div class="skill-row"><span>Problem Solving</span><span>92%</span></div>
+              <div class="skill-bar"><div class="skill-progress" style="width: 92%;"></div></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Technical Skills -->
+        <div class="sidebar-section">
+          <h3>Technical Skills</h3>
+          <div class="skills-list">
+            <div>
+              <div class="skill-row"><span>Scratch Coding</span><span>90%</span></div>
+              <div class="skill-bar"><div class="skill-progress" style="width: 90%;"></div></div>
+            </div>
+            <div>
+              <div class="skill-row"><span>HTML & CSS</span><span>85%</span></div>
+              <div class="skill-bar"><div class="skill-progress" style="width: 85%;"></div></div>
+            </div>
+            <div>
+              <div class="skill-row"><span>Canva & Presentation</span><span>80%</span></div>
+              <div class="skill-bar"><div class="skill-progress" style="width: 80%;"></div></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Key Achievements -->
+        <div class="sidebar-section">
+          <h3>Achievements</h3>
+          <div class="skills-list" style="gap: 0.6rem; font-size: 0.75rem;">
+            <div>🏆 <strong>Gold Medal</strong><br><span style="color: var(--text-gray);">International Abacus Olympiad</span></div>
+            <div>🥈 <strong>Silver Medal</strong><br><span style="color: var(--text-gray);">Essay Writing Competition</span></div>
+            <div>🏅 <strong>Top 20 Finalist</strong><br><span style="color: var(--text-gray);">Young Scientist Award</span></div>
+            <div>🥉 <strong>Bronze Medal</strong><br><span style="color: var(--text-gray);">Student Speaker Comp</span></div>
+          </div>
+        </div>
+
+        <!-- Hobbies -->
+        <div class="sidebar-section">
+          <h3>Hobbies</h3>
+          <div class="badge-flex">
+            <span class="badge">Astronomy</span>
+            <span class="badge">Chess</span>
+            <span class="badge">Robotics</span>
+            <span class="badge">Sci-Fi Reading</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</body>
+</html>
